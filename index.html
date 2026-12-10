@@ -1613,6 +1613,36 @@ window.NEXT_STEPS = [
   window.BIRTH_ORDER.push([`tzila_l`, `rivka_iz`, `yafa_r`, `ita_iz`, `avraham_iz`, `tzvi_iz`, `esterchana_iz`]);
 })();
 </script>
+<script>// Research round 3 (10.12.2026): MyHeritage record matches for Itzhak Kuperberg's children, checked on the record pages.
+// Loaded after family_r2.js and before graves.js. Same conventions: conf doc / confirmed / probable; every sentence cites [[sourceId]].
+
+(() => {
+  const MH = (col, slug, item) => `https://www.myheritage.co.il/research/collection-${col}/${slug}?itemId=${item}&action=showRecord`;
+  const S = window.SOURCES, P = window.PEOPLE, K = window.KIN;
+
+  Object.assign(S, {
+    mar_rachel_1949: { kind: `official`, title: `נישואין וגירושין בישראל (MyHeritage, מארכיון המדינה) – מנשה גבירץ ורחל לבית קופרברג, 14.6.1949`, desc: `כלה: רחל, נ' בסביבות 1922, בת 27, אחות, גרה ביפו. אב הכלה: "יצחק קופרגרג" (שגיאת העתקה); אם הכלה: מלכה קופרברג – שניהם ביפו. חתן: מנשה גבירץ, נ' בסביבות 1914, מהנדס, תל אביב, בן יוסף וגיטל. י"ז בסיוון תש"ט; תעודה 94708.`, files: [], url: MH(20868, `israel-marriages-divorces`, `25408-S`) },
+    nat_rachel_1946: { kind: `official`, title: `בקשות התאזרחות בפלשתינה המנדטורית (MyHeritage, מארכיון המדינה) – Ruchla Kuperberg (רחל קופרברג), 1946`, desc: `נולדה 16.12.1922 בשצ'קוצ'ינה, פולין; בת 23; אזרחות פולנית; התאזרחה 6.6.1946. ממליצים: ד"ר ראובן שואגר וד"ר פרונט. בתיק 14 עמודים סרוקים.`, files: [], url: MH(10902, `mandatory-palestine-naturalization-applications-1937-1947`, `6096-`) },
+    br_rachel_1955: { kind: `official`, title: `ברזיל, ריו דה ז'נרו – כרטיסי הגירה 1900–1965 (MyHeritage) – Rachel Kuperberg de Gewurz, 1955`, desc: `נולדה 16.12.1922 ב-"Szezekoziny" פולין; נשואה; אזרחות "Palestine"; הגירה לריו דה ז'נרו ב-1955; אב: Itzhak; אם: Malca Kuperberg.`, files: [], url: MH(30284, `brazil-rio-de-janeiro-immigration-cards-1900-1965`, `520729-`) },
+    bg_itzhak: { kind: `grave`, title: `BillionGraves (MyHeritage) – יצחק קופרברג, בית העלמין חולון`, desc: `אב: צבי; אשה (משוער): מלכה קופרברג. על המצבה: "משצ'קוצ'ין – פולין, לזכר בני המשפחה שנספו בשואה הי"ד".`, files: [], url: MH(10147, `billiongraves`, `47511782-`) },
+  });
+
+  S.tree_itzhak.title = `MyHeritage – התאמות לאילנות של משתמשים אחרים ליצחק קופרברג (12 התאמות, 2026)`;
+  S.tree_itzhak.desc = `נ' 16.7.1895 בשצ'קוצ'ינה, נפ' 7.4.1972; אב: הרשל-צבי; אם: אסתר-חנה; אשה: מלכה גרייפנר; בן: אברהם. האילנות: דיקמן, אביטל, הנדלסמן-בנימין, בן אלי, לוי, Kotek_Kuperberg ועוד – מסכימים זה עם זה, אבל הם אילנות, לא מסמכים.`;
+
+  P.itzhak.facts.push([`על המצבה`, `"משצ'קוצ'ין – פולין, לזכר בני המשפחה שנספו בשואה"; אביו: צבי`, [`bg_itzhak`]]);
+  P.itzhak.facts.push([`מגורים בישראל`, `תל אביב (ינואר 1949), יפו (יוני 1949)`, [`mar_moshe_1949`, `mar_rachel_1949`]]);
+
+
+  K.rachel_k.years = `1922`;
+  K.rachel_k.facts.unshift([`לידה`, `16.12.1922, שצ'קוצ'ינה`, [`nat_rachel_1946`, `br_rachel_1955`]]);
+  K.rachel_k.facts.push(
+    [`התאזרחות`, `6.6.1946 – אזרחות ארץ-ישראלית (המנדט הבריטי)`, [`nat_rachel_1946`]],
+    [`נישואים`, `14.6.1949 – למנשה גבירץ (נ' ~1914), מהנדס מתל אביב; רחל הייתה אחות וגרה ביפו`, [`mar_rachel_1949`]],
+    [`הגירה`, `1955 – לריו דה ז'נרו, ברזיל, בשם Rachel Kuperberg de Gewurz`, [`br_rachel_1955`]]);
+  K.rachel_k.story.push(`שלושה מסמכים בלתי תלויים משלימים את סיפורה: תיק ההתאזרחות מ-1946 (נולדה 16.12.1922 בשצ'קוצ'ינה) [[nat_rachel_1946]], תעודת הנישואין מ-14.6.1949 למנשה גבירץ, שבה הוריה יצחק ומלכה גרים ביפו [[mar_rachel_1949]], וכרטיס ההגירה לברזיל מ-1955, שוב עם אותו תאריך לידה ועם שמות ההורים [[br_rachel_1955]]. רחל עבדה כאחות – אולי מה שלמדה במלגה שבזכותה עלתה.`);
+})();
+</script>
 <script>// Graves (loaded after family_ext.js). Transcriptions from BillionGraves; photos go in graves/<id>.jpg
 // (the site shows a photo automatically once that file exists). conf: doc = matches family documents / family statement; probable = name + cemetery only.
 
