@@ -1448,9 +1448,6 @@ window.NEXT_STEPS = [
   Object.assign(K.ita_g, { years: `1907–2000` });
   K.ita_g.facts.unshift([`לידה`, `15.7.1907 – לפי תיק הבירור בארולזן ("Graupner Ita", לבית Kupferberg)`, [`aro_td_family`]]);
   K.zvi_greif.facts.push([`תיק בארולזן`, `T/D 677.094 – משנות ה-50, יחד עם הוריו ואחותו`, [`aro_td_family`]]);
-  Object.assign(K.shoshana_greif, { he: `שושנה (רוזה) אלטמן (לבית גרייפנר)`, en: `Shoshana (Roza) Altman née Greifner`, years: `1934` });
-  K.shoshana_greif.facts.push([`שם נישואין (סביר)`, `"Altman Roza (Szoszana)", לבית Grajpner, נ' 15.5.1934 – תיק בירור בארולזן`, [`aro_td_family`], `probable`]);
-  K.shoshana_greif.story.push(`בארולזן יש תיק בירור על שם "רוזה (שושנה) אלטמן" לבית גרייפנר, שנולדה ב-15 במאי 1934 – כנראה היא; מספרו צמוד לזה של צבי [[aro_td_family]]. ליד מצבת אמה בירקון צולמה גם מצבת שלמה אלטמן (1926–1998) – אולי בעלה; לא נבדק.`);
   K.miriam_h.facts.splice(1, 0, [`לידה`, `30.12.1931 – לפי תיק הבירור בארולזן ("Handelsmann Miriam", לבית Kuperberg)`, [`aro_td_family`]]);
   Object.assign(K.hela_r, { years: `1937` });
   Object.assign(K.yafa_r, { years: `1928–2006` });
@@ -1549,6 +1546,71 @@ window.NEXT_STEPS = [
   P.shlomo_k.years = `1888–1966`;
   P.shlomo_k.facts.unshift([`זיהוי (סביר)`, `שלמה אלימלך קלישר, בן שמעון, נ' 1888, "יליד קוטנה"; תל אביב 1949, עם אשתו חוה`, [`voters_1949`, `g_shlomo_k`], `probable`]);
   P.shlomo_k.story.push(`בפנקס הבוחרים של תל אביב מ-1949 רשומים "קלישר שלמה אלימלך, האב שמעון, נ' 1888" ואשתו חוה [[voters_1949]]; ובחולון קבור "אלימלך קלישר בן שמעון, יליד קוטנה" – בשורה של קברים מ-1966–1967, כמו מודעת "דן" מפברואר 1966 [[g_shlomo_k]][[davar_1966]]. העיר קוטנו היא גם עיר הולדתו של יצחק [[isa_yitzhak_k]]. לכן זה כנראה אביו – עדיין בלי תאריך פטירה מדויק.`);
+})();
+
+// David Dickman's MyHeritage tree (10.12.2026): accepted by the user as verified. The junction was checked on facts -
+// his Rachel Israelewicz née Kuperberg (1898, Szczekociny, Treblinka) has the same parents (Tzvi and Hana-Ester) and siblings as ours.
+(() => {
+  const DK = `https://www.myheritage.co.il/discovery-hub/OYYV7H5K4D47NRPEZE6UN46SSMUWYKY/match-compare/I-OYYV7H5K4D47NRPEZE6UN46SSMUWYKY-1-500044-I-OYYV6UPX5KWIHYVPVRU7KFX4K5RTJHA-1-500141`;
+  Object.assign(window.SOURCES, {
+    tree_dickman: { kind: `tree`, title: `אילן היוחסין של דוד דיקמן ב-MyHeritage (Dickman Family Web Site) – אילן גדול שהמשפחה מקבלת כמאומת`, desc: `נבדק 10.12.2026. נקודת המפגש נבדקה לפי עובדות: רחל איזראלביץ' לבית קופרברג, נ' 1898 בשצ'קוצ'ינה, נרצחה בטרבלינקה, בת צבי וחנה-אסתר – כמו אצלנו, עם אותם אחים. צבי (~1860–~1942) וילדיו: יצחק, רחל, לייב-אריה, דוד, איטה, מלכה, ברוניה-ברינדל. אילנות AVITAL ו-Geni מסכימים.`, files: [], url: DK },
+  });
+  const K = window.KIN, P = window.PEOPLE;
+  const kid = (he, en, sex, years, rel, extra) => Object.assign({ he, short: he.split(` `)[0], en, sex, years, conf: `confirmed`, victim: true, relation: rel }, extra);
+
+  // ---- new people ----
+  Object.assign(K, {
+    brunia_k: kid(`ברוניה (ברינדל) קופרברג`, `Brunia (Brindel) Kuperberg`, `f`, `–1942`, `אחותו של סבא-רבא יצחק`, { short: `ברוניה`,
+      facts: [[`הורים`, `צבי וחנה-אסתר קופרברג`, [`tree_dickman`]], [`קרבה`, `הלה רייכמן מילאה לה דף עד כאחייניתה`, [`yv_hela_uncles`]], [`גורל`, `נספתה בפולין`, [`tree_dickman`]]],
+      story: [`ברוניה-ברינדל רשומה באילן של דוד דיקמן בין ילדי צבי וחנה-אסתר קופרברג [[tree_dickman]], והלה רייכמן, בת אחותה מלכה, מילאה לה דף עד כדודתה [[yv_hela_uncles]]. שני מקורות בלתי תלויים – ולכן היא כבר לא רק "סבירה".`] }),
+    adela_sz: kid(`אדלה קופרברג (לבית שוורצבאום)`, `Adela Kuperberg née Szwarcbaum`, `f`, `1907–1942`, `אשתו של דוד – גיסתו של סבא-רבא יצחק`, { short: `אדלה`,
+      facts: [[`לידה`, `1907, בנדין`, [`yv_hela_sz`, `yv_david_k`]], [`הורים`, `יעקב-לייביש וגיטל שוורצבאום`, [`yv_hela_sz`]], [`אחות`, `הלה – אשתו של אריה-לייב`, [`yv_hela_sz`, `tree_dickman`]], [`בעל`, `דוד קופרברג`, [`yv_david_k`, `tree_dickman`]], [`גורל`, `נרצחה בטרבלינקה, 1942, עם בעלה ובנה`, [`yv_david_k`]]],
+      story: [`אדלה, בת יעקב-לייביש וגיטל שוורצבאום מבנדין, נישאה לדוד קופרברג, ואחותה הגדולה הלה – לאחיו אריה-לייב [[yv_hela_sz]][[tree_dickman]]. אדלה, דוד ובנם הקטן לייב-יעקב נרצחו בטרבלינקה ב-1942 [[yv_david_k]].`] }),
+    leibyaakov_k: kid(`לייב-יעקב קופרברג`, `Leib-Yaakov (Jacob Leib) Kuperberg`, `m`, `1938–1942`, `בן דודו של סבא אברהם – בנם של דוד ואדלה`, { short: `לייב-יעקב`,
+      facts: [[`לידה`, `1938`, [`yv_david_k`]], [`הורים`, `דוד ואדלה קופרברג`, [`yv_david_k`, `tree_dickman`]], [`גורל`, `נרצח בטרבלינקה, 1942, עם הוריו`, [`yv_david_k`]]],
+      story: [`לייב-יעקב, בנם היחיד של דוד ואדלה, נולד ב-1938 ונרצח עם הוריו בטרבלינקה בגיל ארבע [[yv_david_k]][[tree_dickman]].`] }),
+    binyamin_miod: kid(`בנימין (ברל) מיודובי`, `Binyamin (Berl) Miodowy`, `m`, `1939–1942`, `בן דודתו של סבא אברהם – בנם של מלכה ודוד מיודובי`, { short: `בנימין`,
+      facts: [[`לידה`, `1939`, [`yv_david_miod`]], [`הורים`, `דוד ומלכה מיודובי`, [`yv_david_miod`, `tree_dickman`]], [`גורל`, `נרצח בטרבלינקה, 1942`, [`yv_david_miod`]]],
+      story: [`בנימין, אחיה הקטן של הלה רייכמן, נולד ב-1939 ונרצח עם הוריו בטרבלינקה ב-1942 [[yv_david_miod]][[tree_dickman]].`] }),
+  });
+  // Rachel's ten children murdered with their parents: names from Tzila's pages, birth years from Dickman where he has them
+  const RACHEL_KIDS = [
+    [`rivka_iz`, `רבקה איזראלביץ'`, `Rivka Izraelewicz`, `f`, `1923–1942`], [`moshe_iz`, `משה-אידל איזראלביץ'`, `Moshe-Idel Izraelewicz`, `m`, `–1942`],
+    [`ita_iz`, `איטה איזראלביץ'`, `Ita Izraelewicz`, `f`, `1928–1942`], [`avraham_iz`, `אברהם-יצחק איזראלביץ'`, `Avraham-Yitzhak Izraelewicz`, `m`, `1930–1942`],
+    [`berish_iz`, `בריש (דב) איזראלביץ'`, `Berish (Dov) Izraelewicz`, `m`, `–1942`], [`tzvi_iz`, `צבי איזראלביץ'`, `Tzvi Izraelewicz`, `m`, `1932–1942`],
+    [`david_iz`, `דוד איזראלביץ'`, `David Izraelewicz`, `m`, `–1942`], [`reuven_iz`, `ראובן איזראלביץ'`, `Reuven Izraelewicz`, `m`, `–1942`],
+    [`frumet_iz`, `פרומט איזראלביץ'`, `Frumet Izraelewicz`, `f`, `–1942`], [`esterchana_iz`, `אסתר-חנה איזראלביץ'`, `Ester-Chana Izraelewicz`, `f`, `1936–1942`],
+  ];
+  RACHEL_KIDS.forEach(([id, he, en, sex, years]) => {
+    const f = sex === `f`;
+    K[id] = kid(he, en, sex, years, `${f ? `בת` : `בן`} דודתו של סבא אברהם – ${f ? `בתם` : `בנם`} של רחל וישראל-מרדכי`, {
+      facts: [[`הורים`, `ישראל-מרדכי ורחל איזראלביץ' (לבית קופרברג)`, [`yv_tzila`, `tree_dickman`]], [`גורל`, `${f ? `נרצחה` : `נרצח`} בטרבלינקה עם ${f ? `הוריה` : `הוריו`}, 1942`, [`yv_tzila`]]],
+      story: [`${he.split(` `)[0]} ${f ? `הייתה אחת` : `היה אחד`} מעשרת ילדיהם של רחל וישראל-מרדכי איזראלביץ' שנרצחו עם הוריהם בטרבלינקה ב-1942; את הדף מילאה ${f ? `אחותה` : `אחותו`} צילה לנצ'נר ב-1991 [[yv_tzila]], ${f ? `והיא רשומה` : `והוא רשום`} גם באילן של דוד דיקמן [[tree_dickman]].`] });
+  });
+
+  Object.assign(window.PARENTS, {
+    brunia_k: { father: `tzvi`, mother: `esterchana` },
+    leibyaakov_k: { father: `david_k`, mother: `adela_sz` },
+    binyamin_miod: { father: `david_miod`, mother: `malka_miod` },
+  });
+  RACHEL_KIDS.forEach(([id]) => { window.PARENTS[id] = { father: `israel_iz`, mother: `rachel_iz` }; });
+  window.SIBLINGS.itzhak.push(`brunia_k`);
+
+  // ---- new facts on people we already had ----
+  P.itzhak.facts.unshift([`לידה (אילן דיקמן)`, `16.7.1895, שצ'קוצ'ינה`, [`tree_dickman`]]);
+  P.itzhak.facts.push([`פטירה (אילן דיקמן)`, `7.4.1972 – לא 27.4; מודעת "מעריב" על גילוי המצבה ב-8.5.1972, כחודש אחרי, מתאימה דווקא לתאריך הזה`, [`tree_dickman`, `maariv_1972`], `probable`]);
+  K.ita_g.years = `1907–2000`;
+  K.ita_g.facts.unshift([`לידה`, `15.7.1907, שצ'קוצ'ינה`, [`tree_dickman`]]);
+  K.ita_g.facts.push([`מקום פטירה`, `רמת גן`, [`tree_dickman`]]);
+  K.shimon_greif.facts.push([`שם מלא`, `שמעון-ראובן-חיים גרייפנר`, [`tree_dickman`]]);
+  K.yafa_r.years = `1924–2006`;
+  K.yafa_r.facts.unshift([`לידה`, `1924, שצ'קוצ'ינה`, [`tree_dickman`]]);
+  K.tzila_l.years = `1922–2005`;
+  K.tzila_l.facts.unshift([`לידה`, `1922, שצ'קוצ'ינה (באילן דיקמן; שם גם פטירה ב-2008 – המצבה קובעת 2005)`, [`tree_dickman`]]);
+  K.leib_k.facts.push([`אשה (שם מלא)`, `לאה-הלה לבית שוורצבאום`, [`tree_dickman`]]);
+  K.rachel_iz.facts.push([`עיסוק`, `סוחרת`, [`tree_dickman`]]);
+  K.rachel_iz.facts.push([`ילדים`, `12: צילה ויפה שרדו; רבקה, משה-אידל, איטה, אברהם-יצחק, בריש, צבי, דוד, ראובן, פרומט ואסתר-חנה נרצחו`, [`yv_tzila`, `tree_dickman`]]);
+  window.BIRTH_ORDER.push([`tzila_l`, `rivka_iz`, `yafa_r`, `ita_iz`, `avraham_iz`, `tzvi_iz`, `esterchana_iz`]);
 })();
 </script>
 <script>// Graves (loaded after family_ext.js). Transcriptions from BillionGraves; photos go in graves/<id>.jpg
