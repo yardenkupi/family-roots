@@ -1019,6 +1019,8 @@ window.NEXT_STEPS = [
     yv_yesh_kids: { kind: `yv`, title: `יד ושם – דפי עד שמילא ישעיהו גרייפנר לאשת אחיו ולילדיו: פרניה ("חדווה", נ' 1890), שלמה ("שלמיק", נ' 1917, פקיד) ורחלה (נ' 1919)`, desc: `ישעיהו הגדיר את עצמו גיס ודוד. השנים שונות מהדפים של סבא אברהם (1899, 1919, 1921) – ולכן באתר מופיעות שתי האפשרויות.`, files: [], url: YV(1669101) },
     yv_kalman: { kind: `yv`, title: `יד ושם – קלמן וילנר מסאנוק (כבן 60), חקלאי, נשוי לשרה – אדם אחר, לא אביו של הירש`, desc: `בנם משה (נ' 1905), רוקח בלבוב. דף העד מולא ע"י אליזבט אנגלברג-שטרסברג. נשלל (18.10.2026): בלי "שאול", אשתו שרה ולא רייזל, וחקלאי ולא סוחר – ראו קלמן שאול וילנר.`, files: [], url: YV(995473) },
     fam_2026: { kind: `testimony`, title: `ירדן קופרברג – עדות משפחתית (15.10.2026)`, desc: `שם הנעורים של חנה – זלצר; אריה פאר נפטר ב-2025 ונקבר בראש העין; אברהם ושושנה קבורים בבית העלמין ירקון; זאביק זלצר הוא בן דודה של סבתא ורדה; דב שפלר הוא "הדוד דב", וזליג ודב שפלר הם אחיה של שרה פריס; בעלה השני של שרה היה קופפרברג; עמיקם קלישר בחיים.`, files: [] },
+    fam_2026w: { kind: `testimony`, title: `ירדן קופרברג – עדות בצ'אט (12.12.2026)`, desc: `אור היא בתה של אילי (אילה), ודור הוא בעלה; ילדיהם לור, רום ומור. מאי – בת הזוג של גל. שימי – בן הזוג של מעיין, ובנותיהם ליבי, רון ושי. מרינה – אשתו של גלעד, וילדיהם תומר ויובל. עידו, עמית ורומי – ילדיהם של בוני ושרון.`, files: [] },
+    wa_2026: { kind: `testimony`, title: `ברכות יום הולדת בקבוצות הוואטסאפ של המשפחה (2026)`, desc: `ברכות בקבוצות המשפחה בשנה האחרונה – ימי הולדת וגילים של הדור הצעיר.`, files: [] },
     fam_2026d: { kind: `testimony`, title: `ירדן קופרברג – הצעה דרך אתר המשפחה (19.10.2026)`, desc: `"אדם חדש: חן ויצמן (Hen Vaizman), אישה, אשת ירדן יצחק קופרברג; לידה: 1993, ישראל; בחיים."`, files: [] },
     wiki_zeev: { kind: `archive`, title: `ויקיפדיה – זאב (זאביק) זלצר`, desc: `כדורגלן ומאמן, נולד 1944 בפתח תקווה; שיחק במכבי פתח תקווה עם אחיו, הכדורגלן יצחק זלצר.`, files: [], url: `https://he.wikipedia.org/wiki/%D7%96%D7%90%D7%91_%D7%96%D7%9C%D7%A6%D7%A8` },
   });
@@ -1053,6 +1055,44 @@ window.NEXT_STEPS = [
     gilad: { he: `גלעד חיים פאר`, short: `גלעד`, en: `Gilad Haim Peer`, sex: `m`, years: `1977`, conf: `doc`, relation: `אחיה של גלית`,
       facts: [[`לידה`, `1977`, [`reg_arie#2`]], [`הורים`, `אריה וורדה פאר`, [`reg_arie#2`]]],
       story: [`גלעד חיים, הצעיר מבין ילדי אריה וורדה, נולד ב-1977 [[reg_arie#2]]. שמו השני, חיים, הוא גם שמו של אביו של אריה, חיים פריס [[pl_birth]].`] },
+    // ---- the next generation, from Yarden (12.12.2026) and the family WhatsApp groups ----
+    may: { he: `מאי`, short: `מאי`, en: `May`, sex: `f`, years: ``, conf: `confirmed`, relation: `בת הזוג של גל`,
+      facts: [[`בן זוג`, `גל קופרברג – התארסו ב-2026`, [`fam_2026w`, `wa_2026`]]],
+      story: [`מאי היא בת הזוג של גל [[fam_2026w]]; ב-2026, יום הולדתה, גל הציע לה נישואים [[wa_2026]].`] },
+    shimi: { he: `שימי בן ארי`, short: `שימי`, en: `Shimi Ben Ari`, sex: `m`, years: ``, conf: `confirmed`, relation: `בן הזוג של מעיין`,
+      facts: [[`בת זוג`, `מעיין`, [`fam_2026w`]], [`בנות`, `ליבי, רון ושי`, [`fam_2026w`]]],
+      story: [`שימי הוא בן הזוג של מעיין, ולהם שלוש בנות – ליבי, רון ושי [[fam_2026w]].`] },
+    libi: { he: `ליבי`, short: `ליבי`, en: `Libi`, sex: `f`, years: ``, conf: `confirmed`, relation: `אחייניתו של ירדן`,
+      facts: [[`הורים`, `שימי ומעיין`, [`fam_2026w`]]], story: [] },
+    ron: { he: `רון`, short: `רון`, en: `Ron`, sex: `f`, years: ``, conf: `confirmed`, relation: `אחייניתו של ירדן`,
+      facts: [[`הורים`, `שימי ומעיין`, [`fam_2026w`]]], story: [] },
+    shai: { he: `שי`, short: `שי`, en: `Shai`, sex: `f`, years: ``, conf: `confirmed`, relation: `אחייניתו של ירדן`,
+      facts: [[`הורים`, `שימי ומעיין`, [`fam_2026w`]]], story: [] },
+    or_z: { he: `אור זיידא`, short: `אור`, en: `Or Zaida`, sex: `f`, years: ``, conf: `confirmed`, relation: `בת דודתו של ירדן`,
+      facts: [[`אם`, `אילה`, [`fam_2026w`, `wa_2026`]], [`בן זוג`, `דור קוריצ'ינר`, [`fam_2026w`]], [`ילדים`, `לור, רום ומור`, [`fam_2026w`]]],
+      story: [`אור היא בתה של אילה, אחותו של יוסי – בברכה ליוסי היא קוראת לו "דוד אהוב שלנו" [[fam_2026w]][[wa_2026]]. היא ובעלה דור הם הורים ללור, רום ומור [[fam_2026w]].`] },
+    dor_k: { he: `דור קוריצ'ינר`, short: `דור`, en: `Dor Korichiner`, sex: `m`, years: ``, conf: `confirmed`, relation: `בעלה של אור`,
+      facts: [[`בת זוג`, `אור זיידא`, [`fam_2026w`]], [`ילדים`, `לור, רום ומור`, [`fam_2026w`]]], story: [] },
+    lor: { he: `לור`, short: `לור`, en: `Lor`, sex: `f`, years: ``, conf: `confirmed`, relation: `ילדם של אור ודור`,
+      facts: [[`הורים`, `אור ודור`, [`fam_2026w`]]], story: [] },
+    rom: { he: `רום`, short: `רום`, en: `Rom`, sex: `m`, years: ``, conf: `confirmed`, relation: `ילדם של אור ודור`,
+      facts: [[`הורים`, `אור ודור`, [`fam_2026w`]]], story: [] },
+    mor: { he: `מור`, short: `מור`, en: `Mor`, sex: `f`, years: ``, conf: `confirmed`, relation: `ילדם של אור ודור`,
+      facts: [[`הורים`, `אור ודור`, [`fam_2026w`]]], story: [] },
+    marina: { he: `מרינה פאר`, short: `מרינה`, en: `Marina Peer`, sex: `f`, years: ``, conf: `confirmed`, relation: `אשתו של גלעד`,
+      facts: [[`בעל`, `גלעד פאר`, [`fam_2026w`]], [`ילדים`, `תומר ויובל`, [`fam_2026w`]]], story: [] },
+    tomer_p: { he: `תומר פאר`, short: `תומר`, en: `Tomer Peer`, sex: `m`, years: ``, conf: `confirmed`, relation: `בן דודו של ירדן`,
+      facts: [[`הורים`, `גלעד ומרינה פאר`, [`fam_2026w`]]], story: [] },
+    yuval_p: { he: `יובל פאר`, short: `יובל`, en: `Yuval Peer`, sex: `m`, years: `2010`, conf: `confirmed`, relation: `בן דודו של ירדן`,
+      facts: [[`לידה`, `2010 – יום הולדת 16 ב-2026`, [`wa_2026`]], [`הורים`, `גלעד ומרינה פאר`, [`fam_2026w`]]], story: [] },
+    boni: { he: `בוני רז`, short: `בוני`, en: `Boni Raz`, sex: `m`, years: ``, conf: `confirmed`, relation: `בעלה של שרון`,
+      facts: [[`בת זוג`, `שרון רז`, [`fam_2026w`]], [`ילדים`, `עידו, עמית ורומי`, [`fam_2026w`]]], story: [] },
+    ido_r: { he: `עידו רז`, short: `עידו`, en: `Ido Raz`, sex: `m`, years: ``, conf: `confirmed`, relation: `בן דודו של ירדן`,
+      facts: [[`הורים`, `בוני ושרון רז`, [`fam_2026w`]]], story: [] },
+    amit_r: { he: `עמית רז`, short: `עמית`, en: `Amit Raz`, sex: `m`, years: ``, conf: `confirmed`, relation: `בן דודו של ירדן`,
+      facts: [[`הורים`, `בוני ושרון רז`, [`fam_2026w`]]], story: [] },
+    romi_r: { he: `רומי רז`, short: `רומי`, en: `Romi Raz`, sex: `f`, years: `2006`, conf: `confirmed`, relation: `בת דודתו של ירדן`,
+      facts: [[`לידה`, `2006 – יום הולדת 20 ב-2026`, [`wa_2026`]], [`הורים`, `בוני ושרון רז`, [`fam_2026w`]]], story: [] },
     moshe_k: { he: `משה קופרברג`, short: `משה`, en: `Moshe Kuperberg`, sex: `m`, years: `1925`, conf: `doc`, relation: `אחיו הבכור של סבא אברהם`,
       facts: [[`לידה`, `10.5.1925, שצ'קוצ'ינה`, [`aro_moshe_dp1`, `aro_moshe_reich`]], [`הורים`, `יצחק (Icchok) ומלכה לבית גרייפנר`, [`roots`, `aro_moshe_dp1`]],
         [`מחנה עקורים`, `באד רייכנהאל (בוואריה, אזור אמריקאי), אוגוסט–ספטמבר 1946; יעד: פלשתינה`, [`aro_moshe_dp1`, `aro_moshe_dp2`, `aro_moshe_reich`]],
@@ -1192,15 +1232,21 @@ window.NEXT_STEPS = [
     sevek_g: { father: `avraham_greifner`, mother: `frania_g` }, moti_g: { father: `avraham_greifner`, mother: `frania_g` },
     yocheved_s: { father: `shmuel_s`, mother: `hinda_g` },
     zaltzer_bro: { father: `yitzhak_zaltzer` }, zeev_z: { father: `zaltzer_bro` }, yitzhak_zfb: { father: `zaltzer_bro` },
+    libi: { father: `shimi`, mother: `maayan` }, ron: { father: `shimi`, mother: `maayan` }, shai: { father: `shimi`, mother: `maayan` },
+    or_z: { mother: `ayala` },
+    lor: { father: `dor_k`, mother: `or_z` }, rom: { father: `dor_k`, mother: `or_z` }, mor: { father: `dor_k`, mother: `or_z` },
+    tomer_p: { father: `gilad`, mother: `marina` }, yuval_p: { father: `gilad`, mother: `marina` },
+    ido_r: { father: `boni`, mother: `sharon` }, amit_r: { father: `boni`, mother: `sharon` }, romi_r: { father: `boni`, mother: `sharon` },
   };
   // Couples with no children on the site (the tree pairs everyone else through their children)
-  window.PARTNERS = [[`yarden`, `hen`]];
+  window.PARTNERS = [[`yarden`, `hen`], [`gal`, `may`]];
   // Birth order where years are missing (from the roots project); otherwise siblings sort by birth year.
   window.BIRTH_ORDER = [
     [`ayala`, `yosef`, `michal`],
     [`moshe_k`, `rachel_k`, `avraham`, `zvi_k`, `shimon_k`],
     [`yaakov_w`, `shoshana`],
     [`varda`, `amikam_k`],
+    [`libi`, `ron`, `shai`], [`lor`, `rom`, `mor`], [`tomer_p`, `yuval_p`], [`ido_r`, `amit_r`, `romi_r`],
   ];
 
   window.SIBLINGS = {
@@ -1996,7 +2042,7 @@ window.NEXT_STEPS = [
   };
 })();
 </script>
-<script>window.PDF_PAGES={};for(const s of Object.values(window.SOURCES))if(s.files)s.files=s.files.flatMap(f=>window.PDF_PAGES[f]||[f]);window.PUBLIC_LIVING=["yarden", "maayan", "gal", "yosef", "galit", "ayala", "michal", "sharon", "gilad", "varda", "amikam_k", "zeev_z", "yitzhak_zfb", "zvi_greif", "hela_r", "zvi_k", "hen"];window.PUBLIC_HIDDEN_FILES=["docs/eligibility_arie.pdf", "docs/il_01.jpg", "docs/il_02.jpg", "docs/il_03.jpg", "docs/il_04.jpg", "docs/il_05.jpg", "docs/il_06.jpg", "docs/il_07.jpg", "docs/il_08.jpg", "docs/il_09.jpg", "docs/il_10.jpg", "docs/il_11.jpg", "docs/il_12.jpg", "docs/il_13.jpg", "docs/il_14.jpg", "docs/il_15.jpg", "docs/il_16.jpg", "docs/il_17.jpg", "docs/il_18.jpg", "docs/il_19.jpg", "docs/il_20.jpg", "docs/il_21.jpg", "docs/il_22.jpg", "docs/il_23.jpg", "docs/il_24.jpg", "docs/il_25.jpg", "docs/marriage1962_1.jpg", "docs/marriage1962_2.jpg", "docs/marriage1962_3.jpg", "docs/marriage1962_4.jpg", "docs/namechange_1966.jpg", "docs/q_arie.pdf", "docs/q_avraham.pdf", "docs/q_shoshana.pdf", "docs/roots_project.pdf", "img/varda_1962.jpg"];window.PUBLIC_MAIL_TO="yardenkupi@gmail.com";</script>
+<script>window.PDF_PAGES={};for(const s of Object.values(window.SOURCES))if(s.files)s.files=s.files.flatMap(f=>window.PDF_PAGES[f]||[f]);window.PUBLIC_LIVING=["yarden", "maayan", "gal", "yosef", "galit", "ayala", "michal", "sharon", "gilad", "varda", "amikam_k", "zeev_z", "yitzhak_zfb", "zvi_greif", "hela_r", "zvi_k", "hen", "may", "shimi", "libi", "ron", "shai", "or_z", "dor_k", "lor", "rom", "mor", "marina", "tomer_p", "yuval_p", "boni", "ido_r", "amit_r", "romi_r"];window.PUBLIC_HIDDEN_FILES=["docs/eligibility_arie.pdf", "docs/il_01.jpg", "docs/il_02.jpg", "docs/il_03.jpg", "docs/il_04.jpg", "docs/il_05.jpg", "docs/il_06.jpg", "docs/il_07.jpg", "docs/il_08.jpg", "docs/il_09.jpg", "docs/il_10.jpg", "docs/il_11.jpg", "docs/il_12.jpg", "docs/il_13.jpg", "docs/il_14.jpg", "docs/il_15.jpg", "docs/il_16.jpg", "docs/il_17.jpg", "docs/il_18.jpg", "docs/il_19.jpg", "docs/il_20.jpg", "docs/il_21.jpg", "docs/il_22.jpg", "docs/il_23.jpg", "docs/il_24.jpg", "docs/il_25.jpg", "docs/marriage1962_1.jpg", "docs/marriage1962_2.jpg", "docs/marriage1962_3.jpg", "docs/marriage1962_4.jpg", "docs/namechange_1966.jpg", "docs/q_arie.pdf", "docs/q_avraham.pdf", "docs/q_shoshana.pdf", "docs/roots_project.pdf", "img/varda_1962.jpg"];window.PUBLIC_MAIL_TO="yardenkupi@gmail.com";</script>
 <script>// PUBLIC COPY ONLY (GitHub Pages). Runs after the data scripts, before the site script.
 // Living people: their documents and photos are left out, and their exact dates become years -
 // everywhere on the site, not only on their own cards.
