@@ -2280,7 +2280,7 @@ window.NEXT_STEPS = [
   const V = { s: 0.8, tx: 0, ty: 0 };
   const tv = $('#tv'), stage = $('#tstage');
 
-  function buildView(F, trim = 0, lineFix = false) {
+  function buildView(F, trim = 0, lineFix = false, pull = false) {
     // ---- who is shown: everyone within `radius` family links of F. A link is parent, child, partner or
     // sibling (half-siblings included). Each person gets a generation row and a nested ordering key:
     // the father's branch to the left, the mother's to the right, collaterals on the outer side.
@@ -2478,6 +2478,24 @@ window.NEXT_STEPS = [
     Object.keys(items).forEach(id => { if (!done.has(id)) put(walk, items[id].r, [id]); });   // safety net: anyone the walk missed
     const couple = (a, b) => (unionsOf[a] || []).some(u => otherIn(u, a) === b);
     const sibsRel = (a, b) => [a, b].every(real) && ((G[a].father && G[a].father === G[b].father) || (G[a].mother && G[a].mother === G[b].mother));
+    // a couple split across two sibling groups (e.g. a brother and a sister of one family married a sister
+    // and a brother of another): each partner moves to the end of their sibling group that faces the other,
+    // inside anyone already joined across that end, so the couple's line stays short
+    if (pull) walk.forEach((ids) => {
+      const moveToward = (x, y) => {
+        const i = ids.indexOf(x), j = ids.indexOf(y), f = birthFam[x];
+        if (!f || !real(x) || (unionsOf[x] || []).some(u => otherIn(u, x) !== y)) return;
+        const dir = j > i ? 1 : -1, g = birthFam[y];
+        // the sibling group runs on over the siblings' own spouses, unless a spouse comes from the partner's family
+        const inGroup = (z) => z !== undefined && (birthFam[z] === f || (birthFam[z] !== g && (unionsOf[z] || []).some(u => birthFam[otherIn(u, z)] === f)));
+        let t = i; while (inGroup(ids[t + dir])) t += dir;
+        while (t !== i && couple(ids[t], ids[t + dir])) t -= dir;
+        if (t !== i) { ids.splice(i, 1); ids.splice(t, 0, x); }
+      };
+      ids.slice().forEach(x => ids.slice().forEach(y => {
+        if (x < y && couple(x, y) && Math.abs(ids.indexOf(x) - ids.indexOf(y)) > 1) { moveToward(x, y); moveToward(y, x); }
+      }));
+    });
     const rows = {};
     walk.forEach((ids, r) => {
       const bl = []; ids.forEach((id, i) => { if (i && couple(ids[i - 1], id)) bl[bl.length - 1].push(id); else bl.push([id]); });
@@ -2501,7 +2519,11 @@ window.NEXT_STEPS = [
     });
     const cx = (it) => it.blk.x + it.off + it.w / 2;
     const spanMid = (ids) => { const xs = ids.filter(k => pos[k]).map(k => cx(pos[k])); return xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : null; };
-    const famMid = (fm) => (pos[fm.a] && pos[fm.b] ? (cx(pos[fm.a]) + cx(pos[fm.b])) / 2 : null);
+    const famMid = (fm) => {
+      const A = pos[fm.a], B = pos[fm.b]; if (!A || !B) return null;
+      const [l, r] = cx(A) < cx(B) ? [A, B] : [B, A], le = l.blk.x + l.off + l.w, rs = r.blk.x + r.off;
+      return rs - le <= CG + 1 ? (le + rs) / 2 : (cx(A) + cx(B)) / 2;   // side by side: the gap between the cards, as the line is drawn
+    };
     function solve(bl, want, wts) {
       let S = 0; const t = bl.map((b, i) => { S += i ? b.gap : 0; const v = want[i] - S; S += b.w; return v; });
       const st = [];
@@ -2582,8 +2604,10 @@ window.NEXT_STEPS = [
     fams.forEach(fm => {
       const A = pos[fm.a], B = pos[fm.b], ks = fm.kids.filter(k => pos[k]);
       if (!A || !B || !ks.length) return;
-      const ca = cxp(fm.a), cb = cxp(fm.b), mid = (ca + cb) / 2, yTop = rowTop(fm.r);
+      const ca = cxp(fm.a), cb = cxp(fm.b), yTop = rowTop(fm.r);
       const adjacent = Math.abs(ca - cb) <= (A.w + B.w) / 2 + CG + 1;
+      // side by side: the line drops from the gap between the cards (an unknown parent's small box would put it inside the other card)
+      const [l, r] = A.x < B.x ? [A, B] : [B, A], mid = adjacent ? (l.x + l.w + r.x) / 2 : (ca + cb) / 2;
       let y0 = yTop + CH / 2;
       if (!adjacent) { y0 = yTop + CH + 8; out.push([`M${ca} ${yTop + CH} V${y0} H${cb} V${yTop + CH}`, false]); }
       const busY = rowTop(fm.r + 1) - VG / 2 + LVL[lvl.get(fm) || 0], yk = rowTop(fm.r + 1);
@@ -2622,14 +2646,16 @@ window.NEXT_STEPS = [
     return c;
   }
   function render() {
-    L = buildView(focus);
+    // couples drawn far apart (a long line under other people) count against a layout, after crossings
+    const span = (lay) => [...lay.fams, ...lay.bare].reduce((s, u) => { const A = lay.pos[u.a], B = lay.pos[u.b]; return s + (A && B && !A.ghost && !B.ghost ? Math.abs(A.x - B.x) : 0); }, 0);
+    const pick = (t, fix) => [false, true].map(p => buildView(focus, t, fix, p)).map(T => ({ T, c: crossCount(T), s: span(T) })).reduce((a, b) => (b.c < a.c || (b.c === a.c && b.s < a.s) ? b : a));
+    let best = pick(0, false); L = best.T;
     // when both sides of a family have cousins in view, some lines must cross: show less instead
     // (only at the default reach - a wider reach the viewer chose shows everyone)
     if (radius <= 4) {
-      let best = crossCount(L);
-      for (let t = 0; t <= 3 && best; t++) for (const fix of [false, true]) {
-        if (!best || (!t && !fix)) continue;
-        const T = buildView(focus, t, fix), c = crossCount(T); if (c < best) { L = T; best = c; }
+      for (let t = 0; t <= 3 && best.c; t++) for (const fix of [false, true]) {
+        if (!best.c || (!t && !fix)) continue;
+        const T = pick(t, fix); if (T.c < best.c) { best = T; L = T.T; }
       }
     }
     const items = Object.values(L.pos);
